@@ -121,6 +121,9 @@ export default function HomePage() {
       const analysisUrl = new URL(`${API_URL}/api/v1/analyze-resume-text/`);
       if (selectedModel) analysisUrl.searchParams.set('model', selectedModel);
 
+      const recommendationsUrl = new URL(`${API_URL}/api/v1/generate-profile-recommendations/`);
+      if (selectedModel) recommendationsUrl.searchParams.set('model', selectedModel);
+
       const [analysisRes, optRes] = await Promise.allSettled([
         fetch(analysisUrl, {
           method: 'POST',
@@ -128,7 +131,7 @@ export default function HomePage() {
           body: JSON.stringify({ resumeText }),
           signal,
         }),
-        fetch(`${API_URL}/api/v1/generate-profile-recommendations/`, {
+        fetch(recommendationsUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ resumeText }),
@@ -190,7 +193,10 @@ export default function HomePage() {
     setErrorMessage(null);
 
     try {
-      const response = await fetch(`${API_URL}/api/v1/match-job/`, {
+      const matchUrl = new URL(`${API_URL}/api/v1/match-job/`);
+      if (selectedModel) matchUrl.searchParams.set('model', selectedModel);
+
+      const response = await fetch(matchUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ resumeText, jobText }),
@@ -211,7 +217,7 @@ export default function HomePage() {
       setIsMatching(false);
       matchAbortController.current = null;
     }
-  }, [resumeText, jobText]);
+  }, [resumeText, jobText, selectedModel]);
 
   const cancelMatch = useCallback(() => {
     if (!matchAbortController.current) return;

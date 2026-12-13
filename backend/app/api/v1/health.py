@@ -3,6 +3,6 @@ from fastapi.responses import JSONResponse
 
 router = APIRouter()
 
-@router.get("/health")
+@router.get("/api/v1/health")
 async def health_check():
     return JSONResponse("status: OK")

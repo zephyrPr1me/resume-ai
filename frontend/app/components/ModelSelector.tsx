@@ -35,8 +35,9 @@ export default function ModelSelector({
         throw new Error(`Failed to fetch models: ${response.status}`);
       }
 
-      const data = await response.json();
+      const data: ModelInfo[] = await response.json();
       setModels(data);
+      if (!selectedModel && data[0]?.id) onModelChange(data[0].id);
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : 'Failed to load models';
       setErrorMessage(errorMsg);

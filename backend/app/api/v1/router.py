@@ -5,9 +5,10 @@ from app.ai import call_match_api, call_openrouter_api, call_optimization_api
 from app.config import logger
 from app.schemas import AnalysisResponse, JobMatchResult, ProfileImprovementResult
 from app.text_extractor import get_stream_extractor
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 
 UPLOAD_TIMEOUT = 180
+DEFAULT_MODEL = "google/gemma-4-31b-it:free"
 
 router = APIRouter()
 
@@ -17,11 +18,10 @@ router = APIRouter()
 async def analyze_resume(
     file: UploadFile = File(...),
     job_description: str = Form("", description="Job description to compare against"),
-    model: str = Form(
-        "google/gemma-4-31b-it:free", description="AI model to use for analysis"
-    ),
+    model: str = Form(DEFAULT_MODEL, description="AI model to use for analysis"),
 ):
     """Upload and analyze a resume file (PDF/TXT)."""
+    model = model.strip() or DEFAULT_MODEL
     try:
         async with asyncio.timeout(UPLOAD_TIMEOUT):
             pdf_bytes = await file.read()
@@ -70,9 +70,10 @@ async def analyze_resume(
 @router.post("/analyze-resume-text/", response_model=AnalysisResponse)
 async def analyze_resume_text(
     body: dict,
-    model: str = "google/gemma-4-31b-it:free",
+    model: str = Query(DEFAULT_MODEL),
 ):
     """Analyze a resume from plain text (no file upload)."""
+    model = model.strip() or DEFAULT_MODEL
     resume_text = body.get("resumeText", "")
     job_text = body.get("jobText", "")
 
@@ -94,8 +95,12 @@ async def analyze_resume_text(
 
 
 @router.post("/match-job/", response_model=JobMatchResult)
-async def match_job(body: dict):
+async def match_job(
+    body: dict,
+    model: str = Query(DEFAULT_MODEL),
+):
     """Compare a resume against a job description."""
+    model = model.strip() or DEFAULT_MODEL
     resume_text = body.get("resumeText", "")
     job_text = body.get("jobText", "")
 
@@ -105,7 +110,7 @@ async def match_job(body: dict):
         raise HTTPException(status_code=422, detail="Job description cannot be empty")
 
     try:
-        result = await call_match_api(resume_text, job_text)
+        result = await call_match_api(resume_text, job_text, model=model)
         return result
     except ValueError as exc:
         raise HTTPException(status_code=502, detail=str(exc))
@@ -117,15 +122,19 @@ async def match_job(body: dict):
 @router.post(
     "/generate-profile-recommendations/", response_model=ProfileImprovementResult
 )
-async def generate_profile_recommendations(body: dict):
+async def generate_profile_recommendations(
+    body: dict,
+    model: str = Query(DEFAULT_MODEL),
+):
     """Generate profile optimization recommendations from resume text."""
+    model = model.strip() or DEFAULT_MODEL
     resume_text = body.get("resumeText", "")
 
     if not resume_text.strip():
         raise HTTPException(status_code=422, detail="Resume text cannot be empty")
 
     try:
-        result = await call_optimization_api(resume_text)
+        result = await call_optimization_api(resume_text, model=model)
         return result
     except ValueError as exc:
         raise HTTPException(status_code=502, detail=str(exc))
