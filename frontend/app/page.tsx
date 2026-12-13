@@ -8,6 +8,7 @@ import ModelSelector from './components/ModelSelector';
 import AnalysisTab from './components/tabs/AnalysisTab';
 import { SAMPLE_JOB } from '../data/sample-jobs';
 import type {
+  AnalysisApiResponse,
   ResumeAnalysis,
   JobMatchResult,
   ProfileImprovementResult,
@@ -18,12 +19,41 @@ const ProfileOptimizerView = dynamic(
   { loading: () => <div className="animate-pulse h-64 bg-card rounded-3xl" /> },
 );
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
 const MAX_RESUME_CHARS = 15000;
 const MAX_JOB_CHARS = 5000;
 
 const TAB_IDS = ['analysis', 'optimization'] as const;
 type TabId = (typeof TAB_IDS)[number];
+
+async function getApiFailure(
+  result: PromiseSettledResult<Response>,
+  operation: string,
+): Promise<string | null> {
+  if (result.status === 'rejected') {
+    const reason = result.reason;
+    return `${operation} request failed: ${reason instanceof Error ? reason.message : String(reason)}`;
+  }
+
+  const { value: response } = result;
+  if (response.ok) return null;
+
+  let detail = '';
+  if (response.headers.get('content-type')?.includes('application/json')) {
+    const payload: unknown = await response.json();
+    if (
+      typeof payload === 'object' &&
+      payload !== null &&
+      'detail' in payload &&
+      typeof payload.detail === 'string'
+    ) {
+      detail = payload.detail;
+    }
+  }
+
+  const status = `HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`;
+  return `${operation} failed (${status})${detail ? `: ${detail}` : ''}`;
+}
 
 function validateText(text: string, maxLength: number, fieldName: string): string | null {
   if (!text.trim()) return `${fieldName} cannot be empty`;
@@ -88,44 +118,49 @@ export default function HomePage() {
     setErrorMessage(null);
 
     try {
+      const analysisUrl = new URL(`${API_URL}/api/v1/analyze-resume-text/`);
+      if (selectedModel) analysisUrl.searchParams.set('model', selectedModel);
+
       const [analysisRes, optRes] = await Promise.allSettled([
-        fetch(`${API_URL}/api/v1/analyze-resume-text/`, {
+        fetch(analysisUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ resumeText, model: selectedModel || undefined }),
+          body: JSON.stringify({ resumeText }),
           signal,
         }),
         fetch(`${API_URL}/api/v1/generate-profile-recommendations/`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ resumeText, model: selectedModel || undefined }),
+          body: JSON.stringify({ resumeText }),
           signal,
         }),
       ]);
+      if (signal.aborted) return;
 
       let analysisData: ResumeAnalysis | null = null;
       let optData: ProfileImprovementResult | null = null;
-      let hasError = false;
+      const failures = (
+        await Promise.all([
+          getApiFailure(analysisRes, 'Resume analysis'),
+          getApiFailure(optRes, 'Profile recommendations'),
+        ])
+      ).filter((failure): failure is string => failure !== null);
 
       if (analysisRes.status === 'fulfilled' && analysisRes.value.ok) {
-        analysisData = (await analysisRes.value.json()).analysis;
-      } else {
-        hasError = true;
+        const response: AnalysisApiResponse = await analysisRes.value.json();
+        analysisData = response.analysis;
       }
 
       if (optRes.status === 'fulfilled' && optRes.value.ok) {
         optData = await optRes.value.json();
-      } else {
-        hasError = true;
       }
 
       if (!analysisData && !optData) {
-        throw new Error('Could not get a response from the server');
+        setErrorMessage(failures.join('; ') || 'The API returned no analysis results.');
+        return;
       }
 
-      if (hasError) {
-        setErrorMessage('Some data could not be retrieved. Showing the available results.');
-      }
+      if (failures.length > 0) setErrorMessage(failures.join('; '));
       if (analysisData) setAnalysisResult(analysisData);
       if (optData) setOptimizationResult(optData);
     } catch (error) {
@@ -158,11 +193,14 @@ export default function HomePage() {
       const response = await fetch(`${API_URL}/api/v1/match-job/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ resumeText, jobText, model: selectedModel || undefined }),
+        body: JSON.stringify({ resumeText, jobText }),
         signal: matchAbortController.current.signal,
       });
 
-      if (!response.ok) throw new Error('Could not get a response from the server');
+      if (!response.ok) {
+        const failure = await getApiFailure({ status: 'fulfilled', value: response }, 'Job matching');
+        throw new Error(failure ?? `Job matching failed (HTTP ${response.status})`);
+      }
       setMatchResult(await response.json());
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') return;
@@ -173,7 +211,7 @@ export default function HomePage() {
       setIsMatching(false);
       matchAbortController.current = null;
     }
-  }, [resumeText, jobText, selectedModel]);
+  }, [resumeText, jobText]);
 
   const cancelMatch = useCallback(() => {
     if (!matchAbortController.current) return;

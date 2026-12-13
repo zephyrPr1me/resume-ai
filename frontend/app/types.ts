@@ -11,6 +11,12 @@ export interface ResumeAnalysis {
   atsChecklist: ATSChecklistItem[];
 }
 
+export interface AnalysisApiResponse {
+  status: string;
+  filename: string;
+  analysis: ResumeAnalysis;
+}
+
 export interface LearningPathItem {
   skill: string;
   importance: string;
