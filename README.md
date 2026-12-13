@@ -18,35 +18,35 @@ Resume AI Insight helps review and optimize resumes using AI. The project includ
 
 ## Start locally
 
-From the repository root, install the Python dependencies and create the virtual environment:
-
-```bash
-uv sync
-```
-
 Create a `.env` file in the repository root and add your OpenRouter key:
 
 ```env
 OPENROUTER_API_KEY=your_openrouter_api_key
 ```
 
-Start the backend from the repository root:
+From the repository root, install backend and frontend dependencies:
 
 ```bash
-uv run --project . --directory backend uvicorn app.main:app --reload
+make setup
 ```
 
-The backend runs at [http://localhost:8000](http://localhost:8000). Interactive API documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs).
-
-In a second terminal, install and start the frontend:
+Start the backend and frontend together:
 
 ```bash
-cd frontend
-npm install
-npm run dev
+make dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). By default, the frontend connects to the backend at `http://localhost:8000`. To use another backend URL, set `NEXT_PUBLIC_API_URL` before starting the frontend.
+The frontend is available at [http://localhost:3000](http://localhost:3000), the backend at [http://localhost:8000](http://localhost:8000), and interactive API documentation at [http://localhost:8000/docs](http://localhost:8000/docs). Stop both development servers with Ctrl+C.
+`make run` is an equivalent alias.
+
+You can also run the services separately from the repository root:
+
+```bash
+make backend
+make frontend
+```
+
+By default, the frontend connects to the backend at `http://localhost:8000`. To use another backend URL, set `NEXT_PUBLIC_API_URL` before starting the frontend.
 
 ## Frontend
 
