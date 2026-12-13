@@ -1,26 +1,22 @@
-from typing import List, Optional
-
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
-class ATSChecklistItem(BaseModel):
+class StructuredOutput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ATSChecklistItem(StructuredOutput):
     item: str
     passed: bool
 
 
-class AnalysisResult(BaseModel):
-    score: int = Field(..., ge=0, le=100, description="Overall resume quality score")
-    extractedSkills: List[str] = Field(
-        default_factory=list, description="Skills extracted from the resume"
-    )
-    strongPoints: List[str] = Field(
-        default_factory=list, description="What makes the resume stand out"
-    )
-    gapsAndWeaknesses: List[str] = Field(
-        default_factory=list, description="Areas for improvement"
-    )
-    atsChecklist: List[ATSChecklistItem] = Field(
-        default_factory=list, description="ATS compatibility checklist"
+class AnalysisResult(StructuredOutput):
+    score: int = Field(ge=0, le=100, description="Overall resume quality score")
+    extractedSkills: list[str] = Field(description="Skills extracted from the resume")
+    strongPoints: list[str] = Field(description="What makes the resume stand out")
+    gapsAndWeaknesses: list[str] = Field(description="Areas for improvement")
+    atsChecklist: list[ATSChecklistItem] = Field(
+        description="ATS compatibility checklist"
     )
 
 
@@ -30,20 +26,20 @@ class AnalysisResponse(BaseModel):
     analysis: AnalysisResult
 
 
-class JobMatchResult(BaseModel):
-    matchScore: int = Field(..., ge=0, le=100)
-    matchedSkills: List[str] = Field(default_factory=list)
-    missingSkills: List[str] = Field(default_factory=list)
-    recommendations: str = ""
+class JobMatchResult(StructuredOutput):
+    matchScore: int = Field(ge=0, le=100)
+    matchedSkills: list[str]
+    missingSkills: list[str]
+    recommendations: str
 
 
-class LearningPathItem(BaseModel):
+class LearningPathItem(StructuredOutput):
     skill: str
     importance: str
     resources: str
 
 
-class ProfileImprovementResult(BaseModel):
-    atsOptimizedSummary: str = ""
-    improvedBulletPoints: List[str] = Field(default_factory=list)
-    learningPath: List[LearningPathItem] = Field(default_factory=list)
+class ProfileImprovementResult(StructuredOutput):
+    atsOptimizedSummary: str
+    improvedBulletPoints: list[str]
+    learningPath: list[LearningPathItem]
