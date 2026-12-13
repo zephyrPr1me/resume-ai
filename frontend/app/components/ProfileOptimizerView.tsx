@@ -37,10 +37,10 @@ export default function ProfileOptimizerView({ optimization }: ProfileOptimizerV
     <div className="space-y-8" id="optimizer-container">
       <div id="optimizer-intro-block">
         <h2 className="text-2xl font-bold tracking-tighter uppercase text-primary" id="optimizer-heading">
-          Шаг 3: ИИ-Улучшение резюме и профиля
+         Step 3: AI‑Enhanced Resume and Profile
         </h2>
         <p className="text-sm text-muted-foreground mt-1" id="optimizer-lead">
-          Используйте сгенерированные тексты и профессиональный план обучения для повышения привлекательности вашего профиля на 200%.
+          Use the generated texts and professional development plan to increase the attractiveness of your profile by 200%.
         </p>
       </div>
 
@@ -51,7 +51,7 @@ export default function ProfileOptimizerView({ optimization }: ProfileOptimizerV
               <div className="flex items-center gap-2" id="summary-title-wrapper">
                 <Sparkles className="w-5 h-5 text-primary" id="summary-icon" />
                 <h3 className="text-xs font-black uppercase tracking-[0.15em] text-foreground" id="summary-heading">
-                  Раздел «О себе» (ATS Optimized)
+                  Professional Summary (ATS-Optimized)
                 </h3>
               </div>
               <button
@@ -62,18 +62,18 @@ export default function ProfileOptimizerView({ optimization }: ProfileOptimizerV
                 {copiedSummary ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-accent-emerald" id="copied-summary-icon" />
-                    <span className="text-accent-emerald" id="copied-summary-text">Скопировано!</span>
+                    <span className="text-accent-emerald" id="copied-summary-text">Copied!</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5 text-primary" id="copy-summary-icon" />
-                    <span>Копировать</span>
+                    <span>Copy</span>
                   </>
                 )}
               </button>
             </div>
             <p className="text-xs text-muted-foreground mb-4 leading-relaxed" id="summary-instruction">
-              Высококонцентрированный текст со всеми необходимыми ключевыми словами для заголовка профиля на Хэдхантере, Хабр Карьере или в LinkedIn:
+              A concise summary with the keywords needed for your profile on HeadHunter, Habr Career, or LinkedIn:
             </p>
             <div className="p-4 rounded-2xl font-mono text-xs leading-relaxed select-all bg-muted-card border border-border text-foreground" id="summary-text-box">
               {optimization.atsOptimizedSummary}
@@ -81,7 +81,7 @@ export default function ProfileOptimizerView({ optimization }: ProfileOptimizerV
           </div>
           <div className="text-[10px] text-muted-foreground flex items-center gap-1.5 mt-5 border-t border-border/30 pt-4" id="summary-footer">
             <Lightbulb className="w-4 h-4 text-primary shrink-0" id="summary-footer-icon" />
-            <span>Плотность ключевых слов подобрана под стандартные веса поисковых роботов HR-систем.</span>
+            <span>Keyword density is tuned to the standard ranking weights used by applicant tracking systems.</span>
           </div>
         </div>
 
@@ -90,13 +90,13 @@ export default function ProfileOptimizerView({ optimization }: ProfileOptimizerV
             <Award className="w-5 h-5 text-accent-emerald" id="accomplishments-icon" />
             <div>
               <h3 className="text-xs font-black uppercase tracking-[0.15em] text-foreground" id="accomplishments-heading">
-                Улучшенные bullet-points опыта (Сила оцифровки)
+                Improved Experience Bullet Points (Quantified Impact)
               </h3>
-              <p className="text-[10px] text-muted-foreground" id="accomplishments-subtitle">Перепишите ваши достижения, используя метрики и активные сильные глаголы</p>
+              <p className="text-[10px] text-muted-foreground" id="accomplishments-subtitle">Rewrite your achievements using metrics and strong action verbs.</p>
             </div>
           </div>
           <p className="text-xs text-muted-foreground mb-5 leading-relaxed" id="accomplishments-intro">
-            Вместо сухого <i>«занимался поддержкой проектов»</i> используйте эти формулировки в описании предыдущих мест работы. Нажмите для копирования любого пункта отдельно:
+            Replace vague phrases like <i>&quot;worked on project support&quot;</i> with these examples in your work history. Click any bullet to copy it:
           </p>
           <div className="space-y-3" id="accomplishments-list">
             {optimization.improvedBulletPoints.map((bullet, index) => (
@@ -112,7 +112,7 @@ export default function ProfileOptimizerView({ optimization }: ProfileOptimizerV
                 </div>
                 <button
                   className="p-1.5 rounded-lg bg-card text-muted-foreground shrink-0 transition-all opacity-40 group-hover:opacity-100 cursor-pointer"
-                  aria-label="Копировать это достижение"
+                  aria-label="Copy this achievement"
                   id={`accomplishment-copy-btn-${index}`}
                 >
                   {copiedBullets[index] ? (
@@ -132,9 +132,9 @@ export default function ProfileOptimizerView({ optimization }: ProfileOptimizerV
           <Compass className="w-5 h-5 text-accent-emerald" style={{ animationDuration: "15s" }} id="roadmap-icon" />
           <div>
             <h3 className="text-xs font-black uppercase tracking-[0.15em] text-foreground" id="roadmap-heading">
-              Индивидуальный план обучения & Прокачки навыков
+              Personalized Learning & Skills Development Plan
             </h3>
-            <p className="text-[10px] text-muted-foreground" id="roadmap-subtitle">Пошаговый технологический радар для закрытия обнаруженных критических пробелов</p>
+            <p className="text-[10px] text-muted-foreground" id="roadmap-subtitle">A step-by-step learning path to address the most important skill gaps.</p>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-5" id="roadmap-grid">
@@ -154,13 +154,13 @@ export default function ProfileOptimizerView({ optimization }: ProfileOptimizerV
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed" id={`roadmap-card-resources-${index}`}>
-                  <span className="font-bold text-foreground block text-[10px] mb-0.5 uppercase tracking-wider text-primary">Рекомендуемые материалы:</span>
+                  <span className="font-bold text-foreground block text-[10px] mb-0.5 uppercase tracking-wider text-primary">Recommended resources:</span>
                   {item.resources}
                 </p>
               </div>
               <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-accent-emerald border-t border-border/30 pt-3" id={`roadmap-card-footer-${index}`}>
                 <ListChecks className="w-3.5 h-3.5 text-primary" id={`roadmap-card-footer-icon-${index}`} />
-                <span>Запланировать изучение</span>
+                <span>Add to learning plan</span>
               </div>
             </div>
           ))}

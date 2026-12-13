@@ -24,8 +24,8 @@ export default function JobMatcherView({ match }: Omit<JobMatcherViewProps, "isD
       {/* Match Score */}
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-bold text-foreground">Совпадение с вакансией</h3>
-          <p className="text-sm text-muted-foreground">Насколько ваше резюме соответствует требованиям</p>
+          <h3 className="text-lg font-bold text-foreground">Job Match</h3>
+          <p className="text-sm text-muted-foreground">How well your resume matches the job requirements</p>
         </div>
         <div className="text-right">
           <span className={`text-4xl font-bold ${getScoreColor(match.matchScore)}`}>
@@ -39,7 +39,7 @@ export default function JobMatcherView({ match }: Omit<JobMatcherViewProps, "isD
         <div>
           <h4 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-2">
             <CheckCircle2 className="w-4 h-4 text-accent-emerald" />
-            Совпадающие навыки
+            Matching Skills
           </h4>
           <div className="flex flex-wrap gap-2">
             {match.matchedSkills.map((skill, index) => (
@@ -56,7 +56,7 @@ export default function JobMatcherView({ match }: Omit<JobMatcherViewProps, "isD
         <div>
           <h4 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-2">
             <XCircle className="w-4 h-4 text-accent-rose" />
-            Недостающие навыки
+            Missing Skills
           </h4>
           <div className="flex flex-wrap gap-2">
             {match.missingSkills.map((skill, index) => (
@@ -75,7 +75,7 @@ export default function JobMatcherView({ match }: Omit<JobMatcherViewProps, "isD
       <div className="p-4 rounded-xl border bg-primary/10 border-primary/20">
         <h4 className="text-sm font-semibold text-foreground flex items-center gap-2 mb-1">
           <Lightbulb className="w-4 h-4 text-primary" />
-          Рекомендации
+          Recommendations
         </h4>
         <p className="text-sm text-muted-foreground">{match.recommendations}</p>
       </div>

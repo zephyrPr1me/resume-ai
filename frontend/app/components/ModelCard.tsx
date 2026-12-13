@@ -26,7 +26,7 @@ function ModelCard({ model, isSelected = false, onSelect }: ModelCardProps) {
       }`}
       onClick={() => onSelect?.(model)}
       aria-pressed={isSelected}
-      aria-label={`Выберите модель: ${model.name}`}
+      aria-label={`Select model: ${model.name}`}
     >
       <div className='flex items-start gap-3'>
         <div className='relative shrink-0'>
@@ -59,7 +59,7 @@ function ModelCard({ model, isSelected = false, onSelect }: ModelCardProps) {
 
           <div className='mt-2 flex items-center gap-1 text-xs text-muted-foreground'>
             <Cog className='w-3 h-3' />
-            <span>{model.context_length?.toLocaleString() || 'N/A'} токенов</span>
+            <span>{model.context_length?.toLocaleString() || 'N/A'} tokens</span>
           </div>
         </div>
 

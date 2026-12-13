@@ -1,7 +1,7 @@
 {
   "name": "Resume AI",
   "short_name": "Resume AI",
-  "description": "Умный анализ резюме с помощью AI",
+  "description": "AI-powered resume analysis",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#050A09",

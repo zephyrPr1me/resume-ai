@@ -26,8 +26,8 @@ const TAB_IDS = ['analysis', 'optimization'] as const;
 type TabId = (typeof TAB_IDS)[number];
 
 function validateText(text: string, maxLength: number, fieldName: string): string | null {
-  if (!text.trim()) return `${fieldName} не может быть пустым`;
-  if (text.length > maxLength) return `${fieldName} слишком длинный. Максимум ${maxLength} символов`;
+  if (!text.trim()) return `${fieldName} cannot be empty`;
+  if (text.length > maxLength) return `${fieldName} is too long. Maximum ${maxLength} characters`;
   return null;
 }
 
@@ -74,7 +74,7 @@ export default function HomePage() {
 
   // ── Analyze resume + generate recommendations ──────────────────────────
   const handleAnalyzeResume = useCallback(async () => {
-    const resumeError = validateText(resumeText, MAX_RESUME_CHARS, 'Резюме');
+    const resumeError = validateText(resumeText, MAX_RESUME_CHARS, 'Resume');
     if (resumeError) {
       setErrorMessage(resumeError);
       return;
@@ -120,17 +120,17 @@ export default function HomePage() {
       }
 
       if (!analysisData && !optData) {
-        throw new Error('Не удалось получить ответ от сервера');
+        throw new Error('Could not get a response from the server');
       }
 
       if (hasError) {
-        setErrorMessage('Некоторые данные не удалось получить. Показываем доступные результаты.');
+        setErrorMessage('Some data could not be retrieved. Showing the available results.');
       }
       if (analysisData) setAnalysisResult(analysisData);
       if (optData) setOptimizationResult(optData);
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') return;
-      const message = error instanceof Error ? error.message : 'Произошла ошибка при обращении к API';
+      const message = error instanceof Error ? error.message : 'An error occurred while contacting the API';
       console.error('Analyze API error:', error);
       setErrorMessage(message);
     } finally {
@@ -141,8 +141,8 @@ export default function HomePage() {
 
   // ── Match job ──────────────────────────────────────────────────────────
   const handleMatchJob = useCallback(async () => {
-    const resumeError = validateText(resumeText, MAX_RESUME_CHARS, 'Резюме');
-    const jobError = validateText(jobText, MAX_JOB_CHARS, 'Вакансия');
+    const resumeError = validateText(resumeText, MAX_RESUME_CHARS, 'Resume');
+    const jobError = validateText(jobText, MAX_JOB_CHARS, 'Job description');
     if (resumeError || jobError) {
       setErrorMessage(resumeError ?? jobError);
       return;
@@ -162,11 +162,11 @@ export default function HomePage() {
         signal: matchAbortController.current.signal,
       });
 
-      if (!response.ok) throw new Error('Не удалось получить ответ от сервера');
+      if (!response.ok) throw new Error('Could not get a response from the server');
       setMatchResult(await response.json());
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') return;
-      const message = error instanceof Error ? error.message : 'Произошла ошибка при сопоставлении';
+      const message = error instanceof Error ? error.message : 'An error occurred while matching the resume';
       console.error('Match API error:', error);
       setErrorMessage(message);
     } finally {
@@ -179,7 +179,7 @@ export default function HomePage() {
     if (!matchAbortController.current) return;
     matchAbortController.current.abort();
     setIsMatching(false);
-    setErrorMessage('Сопоставление отменено');
+    setErrorMessage('Matching was canceled');
   }, []);
 
   const loadSampleJob = useCallback(() => setJobText(SAMPLE_JOB), []);
@@ -216,11 +216,11 @@ export default function HomePage() {
         <div
           className="flex gap-1.5 p-1 mb-6 rounded-xl bg-card border border-border max-w-max"
           role="tablist"
-          aria-label="Разделы анализа резюме"
+          aria-label="Resume analysis sections"
         >
           {[
-            { id: 'analysis', label: 'Анализ', icon: ClipboardList },
-            { id: 'optimization', label: 'Оптимизация', icon: TrendingUp },
+            { id: 'analysis', label: 'Analysis', icon: ClipboardList },
+            { id: 'optimization', label: 'Optimization', icon: TrendingUp },
           ].map((tab, index) => (
             <button
               key={tab.id}
@@ -270,17 +270,17 @@ export default function HomePage() {
             <div className="bg-card rounded-3xl p-6 border border-border shadow-sm">
               <h3 className="text-lg font-semibold mb-2 flex items-center gap-2 text-foreground">
                 <TrendingUp size={20} className="text-primary" />
-                Оптимизация профиля
+                Profile Optimization
               </h3>
-              <p className="text-muted-foreground mb-4">
-                Загрузите резюме на вкладке &quot;Анализ&quot;, чтобы получить персональные рекомендации по улучшению.
+                <p className="text-muted-foreground mb-4">
+                  Upload a resume on the &quot;Analysis&quot; tab to get personalized recommendations.
               </p>
               {optimizationResult ? (
                 <ProfileOptimizerView optimization={optimizationResult} />
               ) : (
                 <div className="text-center py-8 text-muted-foreground">
                   <FileText size={48} className="mx-auto mb-3 opacity-30" />
-                  <p>Сначала проведите анализ резюме</p>
+                  <p>Upload a resume on the Analysis tab to get personalized optimization recommendations.</p>
                 </div>
               )}
             </div>

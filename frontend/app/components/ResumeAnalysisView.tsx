@@ -25,16 +25,11 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
 
   return (
     <div className="space-y-8" id="resume-analysis-container">
-      {demoMode && (
-        <div className="p-3 rounded-xl bg-accent-amber-bg border border-accent-amber-border text-accent-amber text-xs font-medium">
-          Демо-режим: показаны примеры результатов анализа
-        </div>
-      )}
 
       <div className="grid grid-cols-3 gap-6" id="analysis-dashboard-grid">
         <div className="p-6 rounded-3xl border flex flex-col items-center justify-center text-center bg-card border-border shadow-sm hover:shadow-md transition-shadow duration-300" id="gauge-card">
           <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-4" id="score-heading">
-            Качество резюме (ИИ)
+            Resume Quality (AI)
           </span>
           <div className="relative flex items-center justify-center" id="score-ring-wrapper">
             <svg className="w-36 h-36 transform -rotate-90" id="gauge-svg">
@@ -70,7 +65,7 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
             </div>
           </div>
           <div className={`mt-5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${scoreTheme.bg} ${scoreTheme.text} ${scoreTheme.border}`} id="score-badge">
-            {analysis.score >= 80 ? "Отличный профиль" : analysis.score >= 55 ? "Требует доработки" : "Критический уровень"}
+            {analysis.score >= 80 ? "Excellent profile" : analysis.score >= 55 ? "Needs improvement" : "Critical"}
           </div>
         </div>
 
@@ -80,7 +75,7 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
               <div className="flex items-center gap-2">
                 <BadgeCheck className="w-5 h-5 text-primary" id="skills-cloud-icon" />
                 <h3 className="text-xs font-black uppercase tracking-[0.15em] text-foreground" id="skills-cloud-heading">
-                  Извлеченные технологии & навыки
+                  Extracted Technologies & Skills
                 </h3>
               </div>
               <div className="flex items-center p-0.5 rounded-xl bg-muted-card border border-border/50 shrink-0" id="skills-view-toggle">
@@ -94,7 +89,7 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
                   id="toggle-view-bars-btn"
                 >
                   <Sliders className="w-3.5 h-3.5" id="icon-toggle-bars" />
-                  <span>Сила навыков</span>
+                  <span>Skills Strength</span>
                 </button>
                 <button
                   onClick={() => setViewMode("cloud")}
@@ -106,14 +101,14 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
                   id="toggle-view-cloud-btn"
                 >
                   <Hash className="w-3.5 h-3.5" id="icon-toggle-cloud" />
-                  <span>Облако тегов</span>
+                  <span>Skills Cloud</span>
                 </button>
               </div>
             </div>
             <p className="text-xs text-muted-foreground mt-1" id="skills-cloud-sub">
               {viewMode === "bars"
-                ? "Уровень владения и соответствия навыков вашему карьерному профилю, оцененный нашей ИИ-моделью."
-                : "Ключевые слова и технологии, проиндексированные нашей ИИ-моделью для автоматического сопоставления с вакансиями."}
+                ? "Level of proficiency and alignment of skills with your career profile, evaluated by our AI model."
+                : "Key words and technologies indexed by our AI model for automatic matching with job postings."}
             </p>
           </div>
 
@@ -132,9 +127,9 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
                 };
 
                 const getStrengthText = (val: number) => {
-                  if (val >= 85) return "Эксперт";
-                  if (val >= 70) return "Продвинутый";
-                  return "Базовый";
+                  if (val >= 85) return "Expert";
+                  if (val >= 70) return "Advanced";
+                  return "Basic";
                 };
 
                 return (
@@ -183,7 +178,7 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
 
           <div className="text-[10px] text-muted-foreground flex items-center gap-1.5 mt-3 border-t border-border/30 pt-3" id="skills-cloud-footer">
             <ShieldCheck className="w-4 h-4 text-primary" id="security-check-icon" />
-            <span>Навыки приведены к стандартному ИТ-словарю для повышения прохождения ATS-фильтров.</span>
+            <span>Skills are aligned with the standard IT vocabulary to improve ATS filter performance.</span>
           </div>
         </div>
       </div>
@@ -195,8 +190,8 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
               <CheckCircle2 className="w-5 h-5" id="strengths-icon" />
             </div>
             <div>
-              <h3 className="text-xs font-black uppercase tracking-[0.15em] text-foreground" id="strengths-heading">Сильные стороны</h3>
-              <p className="text-[10px] text-muted-foreground" id="strengths-subtitle">Что выделяет ваше резюме среди конкурентов</p>
+              <h3 className="text-xs font-black uppercase tracking-[0.15em] text-foreground" id="strengths-heading">Strengths</h3>
+              <p className="text-[10px] text-muted-foreground" id="strengths-subtitle">What makes your resume stand out from competitors</p>
             </div>
           </div>
           <ul className="space-y-3" id="strengths-list">
@@ -219,7 +214,7 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
               <AlertTriangle className="w-5 h-5" id="weaknesses-icon" />
             </div>
             <div>
-              <h3 className="text-xs font-black uppercase tracking-[0.15em] text-foreground" id="weaknesses-heading">Зоны роста & пробелы</h3>
+              <h3 className="text-xs font-black uppercase tracking-[0.15em] text-foreground" id="weaknesses-heading">Gaps & Weaknesses</h3>
               <p className="text-[10px] text-muted-foreground" id="weaknesses-subtitle">What scares recruiters and automatic filters</p>
             </div>
           </div>
@@ -242,11 +237,11 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
         <div className="flex items-center gap-2 mb-4" id="ats-audit-header">
           <ShieldCheck className="w-5 h-5 text-primary" id="ats-audit-icon" />
           <h3 className="text-xs font-black uppercase tracking-[0.15em] text-foreground" id="ats-audit-heading">
-            ИИ-Аудит соответствия алгоритмам ATS
+            AI-Powered ATS Compatibility Audit
           </h3>
         </div>
         <p className="text-xs text-muted-foreground mb-5" id="ats-audit-desc">
-          Роботы-сортировщики анализируют файл перед тем, как он попадет к живому HR-специалисту. Ниже приведены результаты симуляции парсинга по важнейшим критериям:
+          Applicant tracking systems parse resumes before they reach a recruiter. Here is a simulated parsing assessment across key criteria:
         </p>
         <div className="grid grid-cols-2 gap-3" id="ats-audit-grid">
           {analysis.atsChecklist.map((criterion, index) => (
@@ -259,12 +254,12 @@ export default function ResumeAnalysisView({ analysis, demoMode }: ResumeAnalysi
               {criterion.passed ? (
                 <div className="flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 rounded bg-accent-emerald-bg text-accent-emerald border border-accent-emerald-border/30 shrink-0 ml-3" id={`ats-badge-pass-${index}`}>
                   <BadgeCheck className="w-3.5 h-3.5" id={`ats-pass-icon-${index}`} />
-                  <span>ОК</span>
+                  <span>Pass</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 rounded bg-accent-rose-bg text-accent-rose border border-accent-rose-border/30 shrink-0 ml-3" id={`ats-badge-fail-${index}`}>
                   <XCircle className="w-3.5 h-3.5" id={`ats-fail-icon-${index}`} />
-                  <span>Исправить</span>
+                  <span>Fix</span>
                 </div>
               )}
             </div>

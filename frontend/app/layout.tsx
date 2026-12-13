@@ -4,12 +4,12 @@ import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 
-// Оптимизация шрифтов - загружаем только используемый
+
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
-  subsets: ["latin", "latin-ext"], // Plus Jakarta Sans поддерживает latin и latin-ext для расширенной поддержки
+  subsets: ["latin", "latin-ext"], 
   display: "swap",
-  weight: ["400", "500", "600", "700"], // Указываем только нужные веса
+  weight: ["400", "500", "600", "700"], 
   preload: true,
   fallback: ["system-ui", "arial"],
 });
@@ -29,21 +29,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
 
   title: {
-    default: "Resume AI — Умный анализ резюме с помощью искусственного интеллекта",
+    default: "Resume AI — Smart resume analysis using AI",
     template: "%s | Resume AI",
   },
 
-  description: "Анализируйте, улучшайте и оптимизируйте свои резюме с помощью AI. Получите персональные рекомендации, проверьте соответствие вакансиям и увеличьте шансы на трудоустройство.",
+  description: "Analyze, improve, and optimize your resumes using artificial intelligence.",
 
   keywords: [
-    "анализ резюме",
-    "AI резюме",
-    "оптимизация резюме",
-    "проверка резюме",
-    "сопоставление с вакансией",
-    "ATS проверка",
-    "улучшение резюме",
-    "карьерный коуч",
+    "resume analysis",
+    "AI resume",
+    "resume optimization",
+    "resume review",
+    "job matching",
+    "ATS check",
+    "resume improvement",
+    "career coaching",
     "resume analysis",
     "AI resume",
   ],
@@ -85,18 +85,18 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
-    locale: "ru_RU",
+    locale: "en_US",
     url: "/",
     siteName: "Resume AI",
-    title: "Resume AI — Умный анализ резюме с помощью AI",
-    description: "Анализируйте, улучшайте и оптимизируйте свои резюме с помощью искусственного интеллекта",
+    title: "Resume AI — Smart resume analysis using AI",
+    description: "Analyze, improve, and optimize your resumes using artificial intelligence.",
 
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Resume AI - Анализ резюме с помощью AI",
+        alt: "Resume AI - AI-powered resume analysis",
       },
       {
         url: "/og-image-square.png",
@@ -139,7 +139,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="ru"
+      lang="en"
       className={`${plusJakarta.variable}`}
       suppressHydrationWarning
     >
@@ -163,7 +163,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
-        {/* DNS Prefetch для API */}
+        {/* DNS prefetch for the API */}
         <link rel="dns-prefetch" href={process.env.NEXT_PUBLIC_API_URL} />
 
         {/* Structured Data (JSON-LD) */}
@@ -174,7 +174,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "WebApplication",
               "name": "Resume AI",
-              "description": "Анализируйте, улучшайте и оптимизируйте свои резюме с помощью AI",
+              "description": "Analyze, improve, and optimize your resumes using AI.",
               "url": process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
               "applicationCategory": "BusinessApplication",
               "operatingSystem": "Any",
@@ -206,7 +206,7 @@ export default function RootLayout({
               href="#main-content"
               className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
             >
-              Перейти к основному содержимому
+              Go to the main content
             </a>
 
             <main id="main-content" tabIndex={-1} className="flex-1 w-full overflow-auto">

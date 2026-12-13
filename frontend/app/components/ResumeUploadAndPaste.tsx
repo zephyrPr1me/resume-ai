@@ -74,10 +74,10 @@ export default function ResumeUploadAndPaste({
       {!minimal && (
         <div id="resume-input-title-block">
           <h2 className="text-2xl font-bold tracking-tighter uppercase text-primary" id="resume-input-heading">
-            Шаг 1: Загрузка или ввод резюме
+            Step 1: Uploading or entering the resume
           </h2>
           <p className="text-sm text-muted-foreground mt-1" id="resume-input-lead">
-            Вставьте текст вашего резюме или выберите готовый шаблон для тестирования возможностей ИИ.
+            Insert the text of your resume or select a ready‑made template to test the AI’s capabilities.
           </p>
         </div>
       )}
@@ -86,7 +86,7 @@ export default function ResumeUploadAndPaste({
       {!minimal && samples.length > 0 && (
         <div className="space-y-2.5" id="resume-quick-demo-section">
           <span className="text-xs font-black uppercase tracking-[0.2em] text-primary" id="quick-demo-label">
-            Быстрый старт с шаблонами:
+            Quick Start with Templates:
           </span>
           <div className="grid grid-cols-2 gap-3" id="quick-demo-grid">
             {samples.map((sample, index) => (
@@ -104,7 +104,7 @@ export default function ResumeUploadAndPaste({
                 <div>
                   <h4 className="font-bold text-sm leading-tight" id={`sample-title-${index}`}>{sample.title}</h4>
                   <span className="text-[10px] font-black tracking-[0.15em] uppercase opacity-80 mt-1 block" id={`sample-category-${index}`}>
-                    Сфера: {sample.category}
+                    Sphere: {sample.category}
                   </span>
                 </div>
               </button>
@@ -119,19 +119,19 @@ export default function ResumeUploadAndPaste({
         <div className="col-span-2 flex flex-col" id="resume-text-input-column">
           <label className="text-xs font-black uppercase tracking-[0.15em] text-muted-foreground flex items-center gap-1.5" htmlFor="resume-textarea" id="textarea-label">
             <Clipboard className="w-3.5 h-3.5 text-primary" id="clipboard-icon" />
-            Вставьте текстовое содержимое резюме
+            Paste your resume text
           </label>
           <div className="relative rounded-3xl overflow-hidden flex-1" id="textarea-container">
             <textarea
               id="resume-textarea"
               className="w-full h-full min-h-[384px] p-4 text-sm font-mono focus:outline-none transition-all duration-300 border focus:ring-2 focus:ring-primary/30 focus:border-primary/50 resize-none bg-muted-card border-border text-foreground"
-              placeholder="Скопируйте сюда контакты, опыт работы, навыки и образование..."
+              placeholder="Paste your contact information, experience, skills, and education here..."
               value={resumeText}
               onChange={(e) => setResumeText(e.target.value)}
             />
             {resumeText.trim().length > 0 && (
               <div className="absolute bottom-4 right-4 text-[10px] font-black px-2 py-1 rounded bg-primary/15 text-primary border border-primary/30" id="char-counter">
-                Символов: {resumeText.length}
+                Characters: {resumeText.length}
               </div>
             )}
           </div>
@@ -142,7 +142,7 @@ export default function ResumeUploadAndPaste({
           {/* Label */}
           <span className="text-xs font-black uppercase tracking-[0.15em] text-muted-foreground flex items-center gap-1.5 mb-2" id="file-label">
             <Upload className="w-3.5 h-3.5 text-primary" id="upload-icon" />
-            Или загрузите файл
+            Or upload a file
           </span>
 
           {/* Drop zone — grows to match textarea height */}
@@ -166,10 +166,10 @@ export default function ResumeUploadAndPaste({
             </div>
             <div className="space-y-1 px-4">
               <p className="text-sm font-semibold text-foreground" id="drop-text">
-                {dragActive ? 'Отпустите файл' : 'Перетащите файл сюда'}
+                {dragActive ? 'Drop your file' : 'Drag and drop a file here'}
               </p>
               <p className="text-xs text-muted-foreground" id="drop-hint-action">
-                или кликните для выбора
+                or click to browse
               </p>
               <p className="text-[10px] font-black tracking-[0.1em] uppercase text-muted-foreground/60 mt-2" id="drop-hint">
                 .txt · .docx · .pdf

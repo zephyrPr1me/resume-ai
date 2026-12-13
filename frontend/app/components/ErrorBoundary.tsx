@@ -33,15 +33,15 @@ export class ErrorBoundary extends React.Component<Props, State> {
         <div className="min-h-screen flex items-center justify-center bg-background p-4">
           <div className="max-w-md w-full bg-card border border-border rounded-lg p-6 text-center">
             <AlertCircle className="w-12 h-12 text-destructive mx-auto mb-4" />
-            <h2 className="text-xl font-semibold mb-2">Что-то пошло не так</h2>
+            <h2 className="text-xl font-semibold mb-2">Something went wrong</h2>
             <p className="text-muted-foreground mb-4">
-              Произошла ошибка при загрузке страницы. Пожалуйста, попробуйте обновить страницу.
+              An error occurred while loading the page. Please try refreshing.
             </p>
             <button
               onClick={() => window.location.reload()}
               className="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
             >
-              Обновить страницу
+              Refresh page
             </button>
           </div>
         </div>

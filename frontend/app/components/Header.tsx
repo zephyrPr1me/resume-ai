@@ -36,7 +36,7 @@ export default function Header({ isDarkMode, toggleTheme }: HeaderProps) {
           <button
             onClick={toggleTheme}
             className="p-2.5 rounded-xl border border-border bg-card hover:bg-card-hover text-foreground hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
-            aria-label="Переключить тему оформления"
+            aria-label="Switch theme"
           >
             {isDarkMode ? (
               <Sun className="w-5 h-5 text-accent-amber animate-spin" style={{ animationDuration: "12s" }} />

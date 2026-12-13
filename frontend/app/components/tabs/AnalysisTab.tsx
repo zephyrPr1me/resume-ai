@@ -35,8 +35,8 @@ interface AnalysisTabProps {
 }
 
 const MODES = [
-  { id: 'audit', label: 'Аудит резюме', icon: ClipboardList },
-  { id: 'matching', label: 'Сопоставление', icon: Compass },
+  { id: 'audit', label: 'Resume Audit', icon: ClipboardList },
+  { id: 'matching', label: 'Job Matching', icon: Compass },
 ] as const;
 
 export default function AnalysisTab({
@@ -69,7 +69,7 @@ export default function AnalysisTab({
       <div
         className="flex items-center p-0.5 rounded-xl bg-muted-card border border-border/50 w-max"
         role="group"
-        aria-label="Режим анализа"
+        aria-label="Analysis Mode"
       >
         {MODES.map(({ id, label, icon: Icon }) => (
           <button
@@ -102,26 +102,26 @@ export default function AnalysisTab({
       {/* Job input — only for matching mode */}
       {mode === 'matching' && (
         <div id="matching-job-input-block">
-          <label className="block text-sm font-medium mb-2">Вакансия</label>
+          <label className="block text-sm font-medium mb-2">Job Description</label>
           <div className="relative">
             <textarea
               value={jobText}
               onChange={(e) => setJobText(e.target.value)}
-              placeholder="Вставьте текст вакансии..."
+              placeholder="Paste the job description..."
               maxLength={MAX_JOB_CHARS}
               className="w-full h-40 p-3 rounded-2xl border border-border bg-muted-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 resize-none transition-all duration-300"
-              aria-label="Текст вакансии"
+              aria-label="Job Description"
             />
             <button
               onClick={loadSampleJob}
               className="absolute bottom-2 right-2 text-xs bg-card-hover px-3 py-1 rounded-lg border border-border hover:border-primary/50 text-foreground transition-all duration-300 cursor-pointer"
-              aria-label="Загрузить пример вакансии"
+              aria-label="Load Sample Job Description"
             >
-              Пример
+              Sample
             </button>
           </div>
           <p className="text-xs text-muted-foreground mt-1">
-            {jobText.length} / {MAX_JOB_CHARS} символов
+            {jobText.length} / {MAX_JOB_CHARS} characters
           </p>
         </div>
       )}
@@ -137,9 +137,9 @@ export default function AnalysisTab({
                 ? 'bg-card-hover/50 text-muted-foreground cursor-not-allowed border border-border'
                 : 'bg-primary text-primary-foreground hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98]'
             }`}
-            aria-label="Запустить анализ резюме"
+            aria-label="Start Resume Analysis"
           >
-            {isAnalyzing ? 'Анализируем...' : 'Запустить анализ'}
+            {isAnalyzing ? 'Analyzing...' : 'Start Analysis'}
           </button>
         ) : (
           <>
@@ -151,18 +151,18 @@ export default function AnalysisTab({
                   ? 'bg-card-hover/50 text-muted-foreground cursor-not-allowed border border-border'
                   : 'bg-primary text-primary-foreground hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98]'
               }`}
-              aria-label="Сопоставить резюме с вакансией"
+              aria-label="Match Resume with Job"
             >
-              {isMatching ? 'Сопоставляем...' : 'Сопоставить'}
+              {isMatching ? 'Matching...' : 'Match Resume with Job'}
             </button>
             {isMatching && (
               <button
                 onClick={cancelMatch}
                 className="px-4 py-3 rounded-3xl border border-accent-rose-border/30 text-accent-rose bg-accent-rose-bg/30 hover:bg-accent-rose-bg hover:border-accent-rose-border transition-all flex items-center gap-2 cursor-pointer"
-                aria-label="Отменить сопоставление"
+                aria-label="Cancel Matching"
               >
                 <X size={18} />
-                Отменить
+                Cancel
               </button>
             )}
           </>

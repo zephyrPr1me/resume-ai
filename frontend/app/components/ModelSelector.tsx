@@ -50,7 +50,7 @@ export default function ModelSelector({
     fetchModels();
   }, []);
 
-  // Закрытие дропдауна по Escape
+  // Close the dropdown on Escape.
   useEffect(() => {
     if (!isOpen) return;
     const handleEscape = (e: KeyboardEvent) => {
@@ -67,16 +67,16 @@ export default function ModelSelector({
       <div className='flex items-center justify-between mb-2'>
         <label className='text-xs font-black uppercase tracking-[0.15em] text-muted-foreground flex items-center gap-1.5'>
           <Cpu className='w-3.5 h-3.5 text-primary' />
-          Выбор модели
+          Select a model
         </label>
         <button
           type='button'
           onClick={fetchModels}
           disabled={isLoading}
           className='text-xs text-primary hover:text-primary/80 underline cursor-pointer transition-all disabled:opacity-50 disabled:no-underline'
-          aria-label='Обновить список моделей'
+          aria-label='Refresh model list'
         >
-          {isLoading ? 'Обновляем...' : 'Обновить'}
+          {isLoading ? 'Updating...' : 'Update'}
         </button>
       </div>
 
@@ -107,10 +107,10 @@ export default function ModelSelector({
 
           <div className='text-left min-w-0'>
             <div className='font-medium text-sm truncate'>
-              {selectedModelInfo ? selectedModelInfo.name : 'Выберите модель'}
+              {selectedModelInfo ? selectedModelInfo.name : 'Select a model'}
             </div>
             <div className='text-xs text-muted-foreground truncate'>
-              {selectedModelInfo ? selectedModelInfo.id : 'Нет выбора'}
+              {selectedModelInfo ? selectedModelInfo.id : 'No model selected'}
             </div>
           </div>
         </div>
@@ -120,7 +120,7 @@ export default function ModelSelector({
       {errorMessage && (
         <div className='mt-2 p-2 rounded-lg bg-accent-rose-bg/30 border border-accent-rose-border/30 text-xs text-foreground flex items-center gap-2 animate-fade-in'>
           <AlertCircle className='w-3.5 h-3.5 text-accent-rose flex-shrink-0' />
-          <span className='font-medium'>Ошибка:</span> {errorMessage}
+          <span className='font-medium'>Error:</span> {errorMessage}
         </div>
       )}
 
@@ -131,11 +131,11 @@ export default function ModelSelector({
             {isLoading ? (
               <div className='p-4 text-center text-sm text-muted-foreground flex items-center justify-center gap-2'>
                 <div className='w-4 h-4 border-2 border-primary/30 border-t-primary rounded-full animate-spin' />
-                Загрузка моделей...
+                Loading models...
               </div>
             ) : models.length === 0 && !errorMessage ? (
               <div className='p-4 text-center text-sm text-muted-foreground'>
-                Бесплатные модели недоступны
+                No free models are available
               </div>
             ) : (
               <div className='p-2 space-y-2'>
