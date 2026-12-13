@@ -48,6 +48,25 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). By default, the frontend connects to the backend at `http://localhost:8000`. To use another backend URL, set `NEXT_PUBLIC_API_URL` before starting the frontend.
 
+## Frontend
+
+The `frontend/` directory contains the Next.js 16, React, and TypeScript web application, styled with Tailwind CSS. It lets users select an available free AI model, analyze resume text, compare a resume with a job description, and view profile recommendations. The first available model is selected automatically unless the user chooses another one.
+
+The frontend uses `http://localhost:8000` as its default API URL. To connect it to a different backend, create `frontend/.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL=https://your-backend.example.com
+```
+
+Set this value before starting or building the frontend. From `frontend/`, the available commands are:
+
+```bash
+npm run dev    # Start the development server
+npm run build  # Build for production
+npm run start  # Start the production server
+npm run lint   # Run ESLint
+```
+
 ## Development
 
 Install the development dependency group:
