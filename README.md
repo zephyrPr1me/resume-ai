@@ -88,6 +88,10 @@ Run the frontend linter from `frontend/`:
 npm run lint
 ```
 
+## Continuous integration
+
+The GitHub Actions workflow in `.github/workflows/ci.yml` runs the backend test suite and builds the frontend on pull requests and pushes to `master`. Deployment is not configured.
+
 ## API endpoints
 
 | Method | Endpoint | Purpose |
