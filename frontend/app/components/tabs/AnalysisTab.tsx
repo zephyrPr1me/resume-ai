@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { ClipboardList, Compass, X } from 'lucide-react';
 import ResumeUploadAndPaste from '../ResumeUploadAndPaste';
 import { SAMPLE_RESUMES_UI } from '../../../data/sample-resumes';
+import { MAX_JOB_CHARS } from '../../constants';
 import type { ResumeAnalysis, JobMatchResult } from '../../types';
 
 const ResumeAnalysisView = dynamic(() => import('../ResumeAnalysisView'), {
@@ -14,8 +15,6 @@ const ResumeAnalysisView = dynamic(() => import('../ResumeAnalysisView'), {
 const JobMatcherView = dynamic(() => import('../JobMatcherView'), {
   loading: () => <div className="animate-pulse h-64 bg-card rounded-3xl" />,
 });
-
-const MAX_JOB_CHARS = 5000;
 
 type AnalysisMode = 'audit' | 'matching';
 

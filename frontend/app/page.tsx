@@ -7,6 +7,7 @@ import Header from './components/Header';
 import ModelSelector from './components/ModelSelector';
 import AnalysisTab from './components/tabs/AnalysisTab';
 import { SAMPLE_JOB } from '../data/sample-jobs';
+import { MAX_JOB_CHARS } from './constants';
 import type {
   AnalysisApiResponse,
   ResumeAnalysis,
@@ -21,10 +22,15 @@ const ProfileOptimizerView = dynamic(
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
 const MAX_RESUME_CHARS = 15000;
-const MAX_JOB_CHARS = 5000;
 
 const TAB_IDS = ['analysis', 'optimization'] as const;
 type TabId = (typeof TAB_IDS)[number];
+
+interface AnalyzeResults {
+  analysisData: ResumeAnalysis | null;
+  optimizationData: ProfileImprovementResult | null;
+  failures: string[];
+}
 
 async function getApiFailure(
   result: PromiseSettledResult<Response>,
@@ -53,6 +59,32 @@ async function getApiFailure(
 
   const status = `HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`;
   return `${operation} failed (${status})${detail ? `: ${detail}` : ''}`;
+}
+
+async function collectAnalyzeResults(
+  analysisResult: PromiseSettledResult<Response>,
+  optimizationResult: PromiseSettledResult<Response>,
+): Promise<AnalyzeResults> {
+  const failures = (
+    await Promise.all([
+      getApiFailure(analysisResult, 'Resume analysis'),
+      getApiFailure(optimizationResult, 'Profile recommendations'),
+    ])
+  ).filter((failure): failure is string => failure !== null);
+
+  let analysisData: ResumeAnalysis | null = null;
+  let optimizationData: ProfileImprovementResult | null = null;
+
+  if (analysisResult.status === 'fulfilled' && analysisResult.value.ok) {
+    const response: AnalysisApiResponse = await analysisResult.value.json();
+    analysisData = response.analysis;
+  }
+
+  if (optimizationResult.status === 'fulfilled' && optimizationResult.value.ok) {
+    optimizationData = await optimizationResult.value.json();
+  }
+
+  return { analysisData, optimizationData, failures };
 }
 
 function validateText(text: string, maxLength: number, fieldName: string): string | null {
@@ -140,32 +172,19 @@ export default function HomePage() {
       ]);
       if (signal.aborted) return;
 
-      let analysisData: ResumeAnalysis | null = null;
-      let optData: ProfileImprovementResult | null = null;
-      const failures = (
-        await Promise.all([
-          getApiFailure(analysisRes, 'Resume analysis'),
-          getApiFailure(optRes, 'Profile recommendations'),
-        ])
-      ).filter((failure): failure is string => failure !== null);
+      const { analysisData, optimizationData, failures } = await collectAnalyzeResults(
+        analysisRes,
+        optRes,
+      );
 
-      if (analysisRes.status === 'fulfilled' && analysisRes.value.ok) {
-        const response: AnalysisApiResponse = await analysisRes.value.json();
-        analysisData = response.analysis;
-      }
-
-      if (optRes.status === 'fulfilled' && optRes.value.ok) {
-        optData = await optRes.value.json();
-      }
-
-      if (!analysisData && !optData) {
+      if (!analysisData && !optimizationData) {
         setErrorMessage(failures.join('; ') || 'The API returned no analysis results.');
         return;
       }
 
       if (failures.length > 0) setErrorMessage(failures.join('; '));
       if (analysisData) setAnalysisResult(analysisData);
-      if (optData) setOptimizationResult(optData);
+      if (optimizationData) setOptimizationResult(optimizationData);
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') return;
       const message = error instanceof Error ? error.message : 'An error occurred while contacting the API';
