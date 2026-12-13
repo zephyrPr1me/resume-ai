@@ -73,13 +73,13 @@ export function useAppState() {
     try {
       // Fix #1: model is now included in every request body
       const [analysisResponse, optResponse] = await Promise.allSettled([
-        fetch(`${API_URL}/api/analyze-resume-text/`, {
+        fetch(`${API_URL}/api/v1/analyze-resume-text/`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ resumeText, model: selectedModel || undefined }),
           signal: analyzeAbortController.current.signal,
         }),
-        fetch(`${API_URL}/api/generate-profile-recommendations/`, {
+        fetch(`${API_URL}/api/v1/generate-profile-recommendations/`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ resumeText, model: selectedModel || undefined }),
@@ -151,7 +151,7 @@ export function useAppState() {
 
     try {
       // Fix #1: model is now included in every request body
-      const response = await fetch(`${API_URL}/api/match-job/`, {
+      const response = await fetch(`${API_URL}/api/v1/match-job/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ resumeText, jobText, model: selectedModel || undefined }),

@@ -29,7 +29,7 @@ export default function ModelSelector({
 
     try {
       const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-      const response = await fetch(`${API_URL}/api/models-free/`);
+      const response = await fetch(`${API_URL}/api/v1/models-free/`);
 
       if (!response.ok) {
         throw new Error(`Failed to fetch models: ${response.status}`);

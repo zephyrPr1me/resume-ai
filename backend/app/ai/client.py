@@ -1,7 +1,9 @@
 import asyncio
 from typing import Optional
+
 from openrouter import OpenRouter
-from config import API_KEY, logger
+
+from ..config import API_KEY, logger
 
 OPENROUTER_TIMEOUT = 120
 

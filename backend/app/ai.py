@@ -3,8 +3,8 @@ import json
 import re
 from typing import Optional
 
-from openrouter import OpenRouter
 from json_repair import repair_json
+from openrouter import OpenRouter
 
 from app.config import API_KEY, logger
 from app.schemas import AnalysisResult, JobMatchResult, ProfileImprovementResult

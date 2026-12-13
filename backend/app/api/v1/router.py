@@ -1,14 +1,11 @@
 import asyncio
-
 from io import BytesIO
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
-
-
+from app.ai import call_match_api, call_openrouter_api, call_optimization_api
 from app.config import logger
-from app.ai import call_openrouter_api, call_match_api, call_optimization_api
 from app.schemas import AnalysisResponse, JobMatchResult, ProfileImprovementResult
 from app.text_extractor import get_stream_extractor
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
 UPLOAD_TIMEOUT = 180
 

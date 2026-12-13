@@ -44,22 +44,22 @@
 
 Все API-запросы выполняются внутри хука `useAppState.ts` и `ModelSelector.tsx`.
 
-* **GET `/api/models-free/`**
+* **GET `/api/v1/models-free/`**
   * **Где вызывается:** `ModelSelector.tsx` при монтировании компонента.
   * **Описание:** Запрашивает список доступных AI-моделей.
   * **Ответ:** Массив объектов `ModelInfo` (`id`, `name`, `context_length`).
 
-* **POST `/api/analyze-resume-text/`**
+* **POST `/api/v1/analyze-resume-text/`**
   * **Где вызывается:** `handleAnalyzeResume` (Вкладка "Аудит").
   * **Тело запроса:** `{ "resumeText": "...", "model": "..." }`
   * **Описание:** Отправляет текст резюме на анализ (поиск сильных сторон, слабых зон, оценка ATS).
 
-* **POST `/api/generate-profile-recommendations/`**
+* **POST `/api/v1/generate-profile-recommendations/`**
   * **Где вызывается:** `handleAnalyzeResume` (параллельно с аудитом).
   * **Тело запроса:** `{ "resumeText": "...", "model": "..." }`
   * **Описание:** Запрашивает рекомендации по улучшению профиля для вкладки "Оптимизация".
 
-* **POST `/api/match-job/`**
+* **POST `/api/v1/match-job/`**
   * **Где вызывается:** `handleMatchJob` (Вкладка "Мэтчинг").
   * **Тело запроса:** `{ "resumeText": "...", "jobText": "...", "model": "..." }`
   * **Описание:** Сравнивает резюме с вакансией, выдает процент совпадения и недостающие навыки.

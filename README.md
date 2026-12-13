@@ -1,162 +1,95 @@
-# Resume AI Insight 🚀
+# Resume AI Insight
 
-[![Python](https://img.shields.io/badge/Python-3.12+-blue?logo=python)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green?logo=fastapi)](https://fastapi.tiangolo.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Code Style](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
+Resume AI Insight helps review and optimize resumes using AI. The project includes a FastAPI backend and a Next.js frontend.
 
-An intelligent resume analysis service powered by the OpenRouter API. Upload a PDF or TXT resume to receive structured feedback: match percentage, found/missing skills, a summary, and tailored recommendations.
+## Features
 
-## ✨ Features
+- Analyze resume text or PDF/TXT files.
+- Compare a resume with a job description.
+- Generate profile improvement recommendations.
+- Browse available free AI models.
 
-- PDF/TXT resume parsing with PyMuPDF
-- AI-powered review (summary, match score, recommendations)
-- Optional job description input for role-specific analysis
-- Clean, modular backend (routes, AI logic, schemas, extraction)
+## Requirements
 
-## 🛠 Tech Stack
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- Python 3.12 or newer
+- Node.js 20 or newer and npm
+- An [OpenRouter API key](https://openrouter.ai/keys) for AI-powered features
 
-- Backend: FastAPI, Python 3.12+, Pydantic
-- AI: OpenRouter
-- PDF parsing: PyMuPDF (`fitz`)
-- HTTP client: httpx
-- Linting: Ruff
+## Start locally
 
-## ⚡ Quick Start (Backend)
+From the repository root, install the Python dependencies and create the virtual environment:
 
-### Prerequisites
-- Python 3.12+
-- OpenRouter API key
-
-### Local install
-
-1. Clone the repository
 ```bash
-git clone <repository-url>
-cd resume-ai
+uv sync
 ```
 
-2. Install Python dependencies
-```bash
-python -m pip install -e .
-```
+Create a `.env` file in the repository root and add your OpenRouter key:
 
-3. Add environment variables in a `.env` file (see `app/config.py`)
 ```env
-OPENROUTER_API_KEY=your_api_key_here
+OPENROUTER_API_KEY=your_openrouter_api_key
 ```
 
-4. Run the backend
+Start the backend from the repository root:
+
 ```bash
-python -m uvicorn app.main:app --reload
+uv run --project . --directory backend uvicorn app.main:app --reload
 ```
 
-The API will be available at http://127.0.0.1:8000
+The backend runs at [http://localhost:8000](http://localhost:8000). Interactive API documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs).
 
-## 🧭 Frontend (optional)
-
-The repository includes a Next.js frontend in `app/frontend`. To run it locally:
+In a second terminal, install and start the frontend:
 
 ```bash
-cd app/frontend
+cd frontend
 npm install
 npm run dev
 ```
 
-The frontend runs on [http://localhost:3000](http://localhost:3000) by default and communicates with the backend API.
+Open [http://localhost:3000](http://localhost:3000). By default, the frontend connects to the backend at `http://localhost:8000`. To use another backend URL, set `NEXT_PUBLIC_API_URL` before starting the frontend.
 
-## 🐳 Docker
+## Development
 
-Build and run both services with Docker Compose (if you prefer):
+Install the development dependency group:
 
 ```bash
-docker compose up --build
+uv sync --group dev
 ```
 
-This will build the backend image and serve the app. See `docker-compose.yml` for service details and ports.
+Run backend linting from the repository root:
 
-## 📡 API Overview
-
-| Method | Endpoint | Description | Timeout |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/` | Serves the frontend UI | - |
-| `GET` | `/health` | Health check for monitoring | - |
-| `POST` | `/upload/` | Analyzes resume file with optional job description | 180s |
-| `GET` | `/models-free/` | Returns free OpenRouter models | - |
-
-Request params
-- `file`: PDF or TXT resume (required)
-- `job_description`: Target job description text (optional)
-- `model`: OpenRouter model ID (optional)
-
-Response example
-```json
-{
-  "status": "success",
-  "filename": "resume.pdf",
-  "analysis": {
-    "match_percentage": 95,
-    "summary": "Strong candidate with relevant backend experience...",
-    "found_skills": ["Python", "FastAPI", "Docker"],
-    "missing_skills": ["Kubernetes"],
-    "recommendations": ["Add metrics to project descriptions"]
-  }
-}
-```
-
-Health check example
-```json
-{
-  "status": "healthy",
-  "service": "resume-ai-insight",
-  "version": "0.1.0"
-}
-```
-
-## 🛠 Development
-
-Run tests
 ```bash
-pytest
+uv run ruff check .
+uv run ruff format --check .
 ```
 
-Run a specific test
+Run the frontend linter from `frontend/`:
+
 ```bash
-pytest tests/test_main.py
+npm run lint
 ```
 
-Lint and format
-```bash
-python -m ruff check .
-python -m ruff format .
+## API endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/v1/health` | Backend health check |
+| `GET` | `/api/v1/models-free/` | List free OpenRouter models |
+| `POST` | `/api/v1/analyze-resume/` | Analyze an uploaded PDF or TXT resume |
+| `POST` | `/api/v1/analyze-resume-text/` | Analyze resume text |
+| `POST` | `/api/v1/match-job/` | Match resume text against a job description |
+| `POST` | `/api/v1/generate-profile-recommendations/` | Generate profile recommendations |
+
+## Repository layout
+
+```text
+backend/app/    FastAPI application
+frontend/       Next.js application
+test/backend/   Backend tests
+pyproject.toml  Python project and dependency configuration
+uv.lock         Locked Python dependencies
 ```
 
-## Project structure
-
-```
-app/
-├── main.py
-├── routes.py
-├── ai.py
-├── schemas.py
-├── config.py
-├── text_extractor.py
-└── frontend/        # Next.js frontend (app/frontend)
-tests/
-pyproject.toml
-docker-compose.yml
-Dockerfile
-README.md
-LICENSE
-```
-
-## 🔮 Future Enhancements
-
-- DOCX/DOC support
-- ATS compatibility scoring
-- Resume version comparison
-- User auth and history tracking
-
-## 📄 License
+## License
 
 Licensed under the [MIT License](LICENSE).

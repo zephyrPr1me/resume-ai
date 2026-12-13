@@ -1,8 +1,9 @@
+from json import JSONDecodeError
+from typing import Optional
+
+import httpx
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from typing import Optional
-from json import JSONDecodeError
-import httpx
 
 router = APIRouter()
 

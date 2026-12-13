@@ -1,5 +1,7 @@
 import json
-from schemas import AnalysisResult, JobMatchResult, ProfileImprovementResult
+
+from ..schemas import AnalysisResult, JobMatchResult, ProfileImprovementResult
+
 
 def _build_prompt(template: str, schema_model: type, **kwargs) -> str:
     """Safely generates a prompt by adding a schema at the end."""

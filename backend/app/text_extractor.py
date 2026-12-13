@@ -1,9 +1,10 @@
 import io
 from abc import ABC, abstractmethod
-from typing import BinaryIO
-from pathlib import Path
-import fitz
 from html.parser import HTMLParser
+from pathlib import Path
+from typing import BinaryIO
+
+import pymupdf
 
 
 class _HTMLTextParser(HTMLParser):
@@ -43,7 +44,7 @@ class BaseTextExtractor(ABC):
 class PdfExtractor(BaseTextExtractor):
     def extract(self) -> str:
         text = []
-        with fitz.open(stream=self.file_stream, filetype="pdf") as doc:
+        with pymupdf.open(stream=self.file_stream, filetype="pdf") as doc:
             for page in doc:
                 text.append(page.get_text())
         return "\n".join(text)

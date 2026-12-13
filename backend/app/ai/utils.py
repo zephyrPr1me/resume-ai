@@ -1,6 +1,8 @@
 import json
 import re
+
 from json_repair import repair_json
+
 
 def extract_and_repair_json(text: str) -> str:
     """Extracts JSON from the LLM response body and attempts to repair it if there are errors."""
