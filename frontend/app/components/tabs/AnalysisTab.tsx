@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ClipboardList, Compass, X, AlertCircle } from "lucide-react";
-import ResumeUploadAndPaste from "../ResumeUploadAndPaste";
-import type { ResumeAnalysis, JobMatchResult } from "../../types";
-import { sampleResumes } from "../../demoData";
+import { ClipboardList, Compass, X } from 'lucide-react';
+import ResumeUploadAndPaste from '../ResumeUploadAndPaste';
+import { SAMPLE_RESUMES_UI } from '../../../data/sample-resumes';
+import type { ResumeAnalysis, JobMatchResult } from '../../types';
 
 const ResumeAnalysisView = dynamic(() => import('../ResumeAnalysisView'), {
   loading: () => <div className="animate-pulse h-64 bg-card rounded-3xl" />,
@@ -15,14 +15,9 @@ const JobMatcherView = dynamic(() => import('../JobMatcherView'), {
   loading: () => <div className="animate-pulse h-64 bg-card rounded-3xl" />,
 });
 
-const sampleResumesUI = [
-  { title: "Product Manager", category: "Управление продуктом", text: sampleResumes.product },
-  { title: "Frontend Developer", category: "Веб-разработка", text: sampleResumes.developer },
-];
-
 const MAX_JOB_CHARS = 5000;
 
-type AnalysisMode = "audit" | "matching";
+type AnalysisMode = 'audit' | 'matching';
 
 interface AnalysisTabProps {
   resumeText: string;
@@ -36,9 +31,13 @@ interface AnalysisTabProps {
   cancelMatch: () => void;
   matchResult: JobMatchResult | null;
   analysisResult: ResumeAnalysis | null;
-  demoMode: boolean;
   loadSampleJob: () => void;
 }
+
+const MODES = [
+  { id: 'audit', label: 'Аудит резюме', icon: ClipboardList },
+  { id: 'matching', label: 'Сопоставление', icon: Compass },
+] as const;
 
 export default function AnalysisTab({
   resumeText,
@@ -52,37 +51,42 @@ export default function AnalysisTab({
   cancelMatch,
   matchResult,
   analysisResult,
-  demoMode,
   loadSampleJob,
 }: AnalysisTabProps) {
-  const [mode, setMode] = useState<AnalysisMode>("audit");
+  const [mode, setMode] = useState<AnalysisMode>('audit');
+
+  const canAnalyze = !isAnalyzing && resumeText.trim().length > 0;
+  const canMatch = !isMatching && resumeText.trim().length > 0 && jobText.trim().length > 0;
 
   return (
-    <div id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" className="space-y-6 animate-fade-in">
+    <div
+      id="panel-analysis"
+      role="tabpanel"
+      aria-labelledby="tab-analysis"
+      className="space-y-6 animate-fade-in"
+    >
       {/* Mode toggle */}
-      <div className="flex items-center p-0.5 rounded-xl bg-muted-card border border-border/50 w-max" role="group" aria-label="Режим анализа">
-        <button
-          onClick={() => setMode("audit")}
-          aria-pressed={mode === "audit"}
-          className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 cursor-pointer ${
-            mode === "audit" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-          }`}
-          id="toggle-mode-audit-btn"
-        >
-          <ClipboardList className="w-4 h-4" />
-          <span>Аудит резюме</span>
-        </button>
-        <button
-          onClick={() => setMode("matching")}
-          aria-pressed={mode === "matching"}
-          className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 cursor-pointer ${
-            mode === "matching" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-          }`}
-          id="toggle-mode-matching-btn"
-        >
-          <Compass className="w-4 h-4" />
-          <span>Сопоставление</span>
-        </button>
+      <div
+        className="flex items-center p-0.5 rounded-xl bg-muted-card border border-border/50 w-max"
+        role="group"
+        aria-label="Режим анализа"
+      >
+        {MODES.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            id={`toggle-mode-${id}-btn`}
+            onClick={() => setMode(id)}
+            aria-pressed={mode === id}
+            className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 cursor-pointer ${
+              mode === id
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            <Icon className="w-4 h-4" />
+            <span>{label}</span>
+          </button>
+        ))}
       </div>
 
       {/* Shared resume input */}
@@ -91,12 +95,12 @@ export default function AnalysisTab({
         setResumeText={setResumeText}
         isAnalyzing={false}
         onAnalyze={() => {}}
-        samples={sampleResumesUI}
+        samples={SAMPLE_RESUMES_UI}
         minimal
       />
 
       {/* Job input — only for matching mode */}
-      {mode === "matching" && (
+      {mode === 'matching' && (
         <div id="matching-job-input-block">
           <label className="block text-sm font-medium mb-2">Вакансия</label>
           <div className="relative">
@@ -124,21 +128,33 @@ export default function AnalysisTab({
 
       {/* Action buttons */}
       <div className="flex gap-3">
-        {mode === "audit" ? (
+        {mode === 'audit' ? (
           <button
             onClick={handleAnalyzeResume}
-            disabled={isAnalyzing || !resumeText.trim()}
+            disabled={!canAnalyze}
             className={`flex-1 py-3.5 rounded-3xl font-bold text-sm tracking-wide transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${
-              isAnalyzing || !resumeText.trim()
-                ? "bg-card-hover/50 text-muted-foreground cursor-not-allowed border border-border"
-                : "bg-primary text-primary-foreground hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98]"
+              !canAnalyze
+                ? 'bg-card-hover/50 text-muted-foreground cursor-not-allowed border border-border'
+                : 'bg-primary text-primary-foreground hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98]'
             }`}
             aria-label="Запустить анализ резюме"
           >
-            {isAnalyzing ? "Анализируем..." : "Запустить анализ"}
+            {isAnalyzing ? 'Анализируем...' : 'Запустить анализ'}
           </button>
         ) : (
           <>
+            <button
+              onClick={handleMatchJob}
+              disabled={!canMatch}
+              className={`flex-1 py-3.5 rounded-3xl font-bold text-sm tracking-wide transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${
+                !canMatch
+                  ? 'bg-card-hover/50 text-muted-foreground cursor-not-allowed border border-border'
+                  : 'bg-primary text-primary-foreground hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/20 active:scale-[0.98]'
+              }`}
+              aria-label="Сопоставить резюме с вакансией"
+            >
+              {isMatching ? 'Сопоставляем...' : 'Сопоставить'}
+            </button>
             {isMatching && (
               <button
                 onClick={cancelMatch}
@@ -153,21 +169,11 @@ export default function AnalysisTab({
         )}
       </div>
 
-      {/* Demo banner */}
-      {demoMode && (
-        <div className="bg-accent-amber-bg border border-accent-amber-border/30 rounded-2xl p-4 flex items-center gap-3">
-          <AlertCircle size={18} className="text-accent-amber flex-shrink-0" />
-          <p className="text-foreground text-sm">
-            <strong>Демо-режим:</strong> Показаны примерные данные. Проверьте API-ключ для реального анализа.
-          </p>
-        </div>
-      )}
-
       {/* Results */}
-      {mode === "audit" && analysisResult && (
-        <ResumeAnalysisView analysis={analysisResult} demoMode={demoMode} />
+      {mode === 'audit' && analysisResult && (
+        <ResumeAnalysisView analysis={analysisResult} />
       )}
-      {mode === "matching" && matchResult && <JobMatcherView match={matchResult} />}
+      {mode === 'matching' && matchResult && <JobMatcherView match={matchResult} />}
     </div>
   );
 }
